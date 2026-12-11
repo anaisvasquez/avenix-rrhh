@@ -1,0 +1,11 @@
+// Panel de RRHH y app del colaborador en Cloudflare (Workers con archivos estáticos, plan gratuito).
+// Comando de publicación: npx wrangler deploy --config apps/web/wrangler.jsonc
+{
+  "name": "avenix-app",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Rutas como /admin/... o /app/... las resuelve React: se entrega index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

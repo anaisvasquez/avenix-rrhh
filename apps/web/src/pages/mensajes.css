@@ -1,0 +1,105 @@
+/* Bandeja de mensajes del panel */
+.mensajes-grilla {
+  align-items: start;
+}
+.bandeja {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+}
+.bandeja-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--blanco);
+  text-align: left;
+  font: inherit;
+  color: var(--texto);
+  cursor: pointer;
+}
+.bandeja-item:hover {
+  background: var(--fondo-suave);
+}
+.bandeja-item.activo {
+  border-color: var(--marino);
+  box-shadow: inset 0 0 0 1px var(--marino);
+}
+.bandeja-item.nuevo {
+  box-shadow: inset 4px 0 0 var(--marino);
+}
+.bandeja-item.nuevo .bandeja-asunto {
+  font-weight: 700;
+}
+.bandeja-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.bandeja-asunto {
+  font-size: 14px;
+}
+.bandeja-resumen {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.burbuja {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.burbuja p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.burbuja-trabajador {
+  align-self: flex-start;
+  background: var(--fondo-suave);
+  border-bottom-left-radius: 4px;
+}
+.burbuja-rrhh {
+  align-self: flex-end;
+  background: var(--marino);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.burbuja-autor {
+  font-size: 12px;
+  font-weight: 700;
+}
+.burbuja-hora {
+  font-size: 11px;
+  opacity: 0.8;
+  align-self: flex-end;
+}
+.responder textarea {
+  width: 100%;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}

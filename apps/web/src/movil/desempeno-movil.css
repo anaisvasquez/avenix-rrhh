@@ -1,0 +1,182 @@
+/* Desempeño en el celular. Todo con el color de la persona (--tema); reutiliza la escala de encuestas-movil.css. */
+
+.m-dsp-competencia {
+  border-top: 1px solid var(--linea);
+  padding-top: 14px;
+}
+.m-dsp-descripcion {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texto-2);
+  display: block;
+  margin-top: 2px;
+}
+.m-dsp-comentario {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+  resize: vertical;
+}
+.m-dsp-comentario:focus-visible,
+.m-dsp-porcentaje input:focus-visible {
+  outline: var(--foco);
+  outline-offset: 1px;
+  border-color: var(--tema);
+}
+.m-dsp-porcentaje {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--tema);
+}
+.m-dsp-porcentaje input {
+  width: 96px;
+  min-height: 48px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  background: #fff;
+}
+
+/* Resultado publicado */
+.m-dsp-resultado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--info-fondo);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+.m-dsp-resultado .badge {
+  font-size: 15px;
+  padding: 6px 14px;
+}
+.m-dsp-promedios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+.m-dsp-promedios div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.m-dsp-promedios strong {
+  font-size: 24px;
+  color: var(--tema);
+  font-variant-numeric: tabular-nums;
+}
+.m-dsp-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m-dsp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--linea);
+  padding-top: 10px;
+}
+.m-dsp-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.m-dsp-item-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.m-dsp-notas {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.m-dsp-nota {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--fondo-suave);
+  color: var(--texto-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+.m-dsp-nota strong {
+  font-size: 16px;
+  color: var(--tema);
+}
+.m-dsp-nota-evaluador {
+  background: var(--tema);
+  color: #fff;
+}
+.m-dsp-nota-evaluador strong {
+  color: #fff;
+}
+.m-dsp-cita {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  background: var(--fondo-suave);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.m-dsp-subtitulo {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  margin: 4px 0 0;
+}
+
+/* Indicadores objetivos del resultado (ventas, capacitaciones, otros) */
+.m-dsp-indicadores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+.m-dsp-indicador {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+.m-dsp-indicador .m-chico {
+  grid-column: 1;
+}
+.m-dsp-nota {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--tema);
+}

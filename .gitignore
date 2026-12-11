@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.data/
+.expo/
+*.log
+.env
+.env.*
+!.env.example
+
+# Datos personales: nunca al repositorio
+*.xlsx
+*.xls
+*.pdf
+~$*
+capturas/
+
+# URL pública de la API para el build publicado (no es secreta)
+!apps/web/.env.production
+
+# Carpeta armada para Cloudflare (scripts/armar-sitio.mjs)
+sitio/

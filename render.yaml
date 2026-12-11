@@ -1,0 +1,22 @@
+# API de AVENIX en Render (plan gratuito). La base de datos es PostgreSQL en Neon (también gratis).
+# Render: New → Blueprint → elegir este repositorio. Pide DATABASE_URL y CORS_ORIGINS al crearlo.
+services:
+  - type: web
+    name: avenix-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build -w @avenix/payroll-cl --if-present && npm run build -w @avenix/api
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

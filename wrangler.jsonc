@@ -1,0 +1,15 @@
+// Página de inicio + panel y app de AVENIX en Cloudflare (plan gratuito).
+// Los dos proyectos (avenix y avenix-app) usan esta misma configuración: "npm run build" arma ./sitio y
+// "npx wrangler deploy" la publica. El worker decide qué mostrar según la dirección.
+{
+  "name": "avenix",
+  "compatibility_date": "2026-09-01",
+  "main": "./scripts/sitio-worker.js",
+  "assets": {
+    "directory": "./sitio",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

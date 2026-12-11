@@ -1,0 +1,19 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/descargas/*", "/*.{jpg,png,svg,ico,json,webmanifest,js,apk}"]
+  },
+  "mimeTypes": {
+    ".webmanifest": "application/manifest+json",
+    ".apk": "application/vnd.android.package-archive"
+  },
+  "routes": [
+    { "route": "/sw.js", "headers": { "Cache-Control": "no-cache" } }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "geolocation=(self), camera=(), microphone=()"
+  }
+}

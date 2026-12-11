@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "cl.avenix.app",
+        "sha256_cert_fingerprints": ["EB:02:77:B1:EA:E1:EE:8C:06:63:10:91:11:98:D2:D8:96:44:08:B6:DC:05:D2:51:EE:82:40:B7:73:FA:C0:C3"]
+      }
+    }]

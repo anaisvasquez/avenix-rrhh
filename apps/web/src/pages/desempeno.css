@@ -1,0 +1,159 @@
+/* Desempeño (panel). Reutiliza tarjeta, envio, chips y lista-personas de styles.css y encuestas.css. */
+
+/* Al evaluar a una persona el panel lateral se ensancha para ver la autoevaluación al lado. */
+.panel-lateral:has(.dsp-evaluar) {
+  width: min(820px, 100vw);
+}
+
+.dsp-avance {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px 16px;
+}
+.dsp-avance li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.dsp-avance li strong {
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.dsp-competencias,
+.dsp-metas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dsp-competencia {
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dsp-competencia-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Autoevaluación | evaluador, lado a lado (en pantallas angostas, uno bajo el otro). */
+.dsp-lado-a-lado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.dsp-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.dsp-columna-auto {
+  background: var(--fondo-suave);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.dsp-columna h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--texto-2);
+}
+.dsp-comentario {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dsp-puntaje {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--marino);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 16px;
+}
+.dsp-puntaje-vacio {
+  background: var(--linea);
+  color: var(--texto-2);
+}
+
+.dsp-escala {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(36px, 48px));
+  gap: 6px;
+}
+.dsp-escala label {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--marino);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dsp-escala label.activo {
+  background: var(--marino);
+  border-color: var(--marino);
+  color: var(--blanco);
+}
+.dsp-escala label:has(input:focus-visible) {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+.dsp-escala label:has(input:disabled) {
+  cursor: default;
+}
+
+.dsp-meta-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dsp-meta-fila input {
+  width: 90px;
+}
+
+.dsp-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  border-top: 1px solid var(--linea);
+  padding-top: 14px;
+}
+.dsp-resumen div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.dsp-resumen strong {
+  font-size: 24px;
+  color: var(--marino);
+  font-variant-numeric: tabular-nums;
+}
+.dsp-volver {
+  align-self: flex-start;
+}

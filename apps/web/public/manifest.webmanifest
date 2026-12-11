@@ -1,0 +1,23 @@
+{
+  "id": "/app",
+  "name": "AVENIX",
+  "short_name": "AVENIX",
+  "description": "Marca tu asistencia, firma documentos y pide vacaciones desde tu celular.",
+  "lang": "es-CL",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FB",
+  "theme_color": "#1F3E6D",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Marcar asistencia", "url": "/app/marcaje", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Documentos", "url": "/app/documentos", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

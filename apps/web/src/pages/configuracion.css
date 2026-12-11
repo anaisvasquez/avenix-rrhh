@@ -1,0 +1,107 @@
+/* Configuración del panel */
+.config-grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1099px) {
+  .config-grilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.config-vista {
+  display: flex;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0;
+  min-height: 120px;
+}
+.config-vista-menu {
+  width: 150px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid var(--linea);
+}
+.config-vista-item {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+}
+.config-vista-item.activo {
+  background: var(--c);
+  color: #fff;
+}
+.config-vista-cuerpo {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--c) 6%, #fff);
+}
+.config-vista-cuerpo strong {
+  color: var(--c);
+}
+.config-vista-boton {
+  background: var(--c);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.config-gamas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.config-punto {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.config-tonos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.config-tono {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--linea);
+  cursor: pointer;
+}
+.config-tono.activo {
+  box-shadow: 0 0 0 3px var(--texto);
+}
+.config-libre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.config-libre input {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 2px;
+  background: #fff;
+}

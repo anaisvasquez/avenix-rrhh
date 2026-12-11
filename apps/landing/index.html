@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVENIX · Gestión de personas</title>
+<meta name="description" content="AVENIX reúne marcaje con GPS, firma de documentos, liquidaciones, vacaciones, capacitaciones, evaluaciones y desempeño en un panel para RRHH y una app para todo el equipo.">
+<meta name="theme-color" content="#1F3E6D">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Paleta AVENIX con el contraste "tinta + acento brillante" de la línea Wise. */
+  :root {
+    --tinta: #1F3E6D; --marino: #1F3E6D; --azul: #2B70AB; --turquesa: #1D6F80; --gris-azul: #7F8BA3;
+    --menta: #BFE3EA; --menta-suave: #EEF4FA; --fondo: #F4F7FB; --blanco: #FFFFFF;
+    --texto: #14233F; --texto-2: #4A566E; --borde: #DCE4EE; --sol: #FFD27A;
+    --radio: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--marino); }
+  a:hover { color: var(--azul); }
+  :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; border-radius: 10px; }
+  img, svg { display: block; }
+  [hidden] { display: none !important; }
+  .contenedor { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; margin: 0; }
+  .saltar { position: absolute; left: -999px; top: 8px; background: var(--blanco); padding: 10px 14px; border-radius: 10px; z-index: 20; }
+  .saltar:focus { left: 12px; }
+
+  /* Botones píldora */
+  .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; font-family: inherit; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+  .boton:hover { transform: translateY(-2px); }
+  .boton-menta { background: var(--blanco); color: var(--marino); }
+  .boton-menta:hover { background: #EEF4FA; color: var(--marino); }
+  .boton-tinta { background: var(--tinta); color: var(--blanco); }
+  .boton-tinta:hover { background: #18325A; color: var(--blanco); }
+  .boton-borde { background: transparent; color: inherit; border-color: currentColor; }
+  .boton-borde:hover { color: inherit; }
+
+  /* Encabezado */
+  .cabecera { position: sticky; top: 0; z-index: 10; background: var(--blanco); border-bottom: 1px solid var(--borde); }
+  .cabecera .contenedor { display: flex; align-items: center; gap: 20px; min-height: 76px; flex-wrap: wrap; }
+  .marca { line-height: 0; margin-right: auto; }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--tinta); padding: 10px 14px; border-radius: 999px; }
+  .nav a:hover { background: rgba(11,31,58,.06); }
+  .acciones-cab { display: flex; gap: 8px; align-items: center; }
+  .acciones-cab .boton { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  @media (max-width: 860px) { .nav { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 0; overflow: hidden; background: var(--marino); color: var(--blanco); }
+  .hero .contenedor { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.1); color: #BFE3EA; padding: 8px 14px; border-radius: 999px; margin-bottom: 24px; letter-spacing: .04em; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #BFE3EA; animation: latido 2s ease-in-out infinite; }
+  .hero h1 { font-size: clamp(36px, 5vw, 64px); }
+  .hero h1 em { font-style: normal; white-space: nowrap; color: var(--marino); background: var(--menta); padding: 0 .12em; border-radius: .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .hero .bajada { font-size: clamp(17px, 2vw, 20px); color: #E3ECF7; max-width: 540px; margin: 28px 0 32px; }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .sellos { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 32px; font-size: 14px; font-weight: 600; color: #E3ECF7; }
+  .hero .sellos span { display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 960px) { .hero .contenedor { grid-template-columns: 1fr; } }
+
+  /* Escena del hero: panel + celular */
+  .escena-hero { position: relative; height: 560px; color: var(--texto); }
+  .ventana { position: absolute; left: 0; top: 40px; width: 74%; height: 400px; background: var(--blanco); border-radius: 22px; box-shadow: 0 30px 80px rgba(11,31,58,.18); overflow: hidden; display: flex; flex-direction: column; }
+  .ventana-barra { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #EEF2F6; }
+  .ventana-barra i { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+  .ventana-barra span { margin-left: 12px; font-size: 11px; color: var(--gris-azul); background: var(--blanco); padding: 3px 12px; border-radius: 999px; }
+  .ventana-cuerpo { flex: 1; display: flex; min-height: 0; }
+  .v-menu { width: 26%; background: var(--marino); padding: 16px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .v-menu b { height: 9px; border-radius: 5px; background: rgba(255,255,255,.22); }
+  .v-menu b.on { background: var(--menta); width: 80%; }
+  .v-contenido { flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .v-kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .v-kpi { background: var(--fondo); border-radius: 12px; padding: 10px; }
+  .v-kpi small { display: block; font-size: 10px; color: var(--texto-2); }
+  .v-kpi strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; }
+  .v-grafico { flex: 1; background: var(--fondo); border-radius: 12px; position: relative; padding: 12px; display: flex; align-items: flex-end; gap: 8px; }
+  .v-grafico .barra { flex: 1; background: var(--azul); border-radius: 6px 6px 2px 2px; transform-origin: bottom; animation: crecer-y 9s cubic-bezier(.2,.8,.2,1) infinite both; }
+  .v-grafico .barra:nth-child(even) { background: var(--turquesa); }
+  .v-grafico svg { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); }
+  .v-grafico path { stroke-dasharray: 600; animation: dibujar 9s ease-in-out infinite both; }
+
+  .celular { position: absolute; right: 0; top: 0; width: 248px; height: 520px; background: var(--tinta); border-radius: 42px; padding: 12px; box-shadow: 0 40px 90px rgba(11,31,58,.35); animation: flotar 7s ease-in-out infinite; }
+  .celular::before { content: ''; position: absolute; top: 20px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: var(--tinta); border-radius: 12px; z-index: 3; }
+  .celular-pantalla { position: relative; width: 100%; height: 100%; background: var(--fondo); border-radius: 32px; overflow: hidden; }
+  .pantalla { position: absolute; inset: 0; padding: 52px 18px 18px; display: flex; flex-direction: column; gap: 12px; animation: ciclo 12s ease infinite both; }
+  .pantalla:nth-child(2) { animation-delay: 4s; }
+  .pantalla:nth-child(3) { animation-delay: 8s; }
+  .pantalla h4 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; letter-spacing: -.02em; }
+  .pantalla p { margin: 0; font-size: 12px; color: var(--texto-2); }
+  .btn-marcar { margin: 22px auto 20px; width: 132px; height: 132px; flex-shrink: 0; border-radius: 50%; background: var(--marino); color: var(--blanco); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 800; position: relative; animation: presionar 4s ease infinite both; }
+  .btn-marcar::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 3px solid var(--menta); animation: onda 2s ease-out infinite; }
+  .btn-marcar small { font-weight: 600; opacity: .8; font-size: 11px; }
+  .mini-tarjeta { background: var(--blanco); border-radius: 16px; padding: 12px; box-shadow: 0 4px 14px rgba(11,31,58,.06); display: flex; flex-direction: column; gap: 6px; }
+  .mini-tarjeta .fila { display: flex; justify-content: space-between; font-size: 12px; }
+  .mini-tarjeta .fila b { font-weight: 700; }
+  .linea-gris { height: 7px; border-radius: 4px; background: #E3E9F0; }
+  .firma-mini path { stroke-dasharray: 300; animation: dibujar-firma 4s ease infinite both; }
+
+  .chip { position: absolute; display: flex; align-items: center; gap: 10px; background: var(--blanco); border-radius: 18px; padding: 10px 14px 10px 10px; box-shadow: 0 16px 40px rgba(11,31,58,.16); font-size: 13px; font-weight: 600; white-space: nowrap; animation: flotar 6s ease-in-out infinite; }
+  .chip small { display: block; font-weight: 500; color: var(--texto-2); font-size: 11px; }
+  .chip .ico { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--menta); color: var(--tinta); flex-shrink: 0; }
+  .chip.c1 { left: -4%; top: 0; animation-delay: -1s; }
+  .chip.c2 { left: 6%; bottom: 40px; animation-delay: -3s; }
+  .chip.c3 { right: 180px; top: 300px; animation-delay: -5s; }
+  .chip.c2 .ico { background: var(--sol); }
+  .chip.c3 .ico { background: var(--tinta); color: var(--menta); }
+  @media (max-width: 560px) {
+    .escena-hero { height: 520px; }
+    .ventana { display: none; }
+    .celular { left: 50%; right: auto; margin-left: -124px; }
+    .chip.c1 { left: 0; top: 30px; } .chip.c2 { left: 0; bottom: 20px; } .chip.c3 { right: 0; top: 260px; }
+  }
+
+  /* Cinta en movimiento */
+  .cinta { background: #18325A; color: var(--blanco); padding: 18px 0; overflow: hidden; margin-top: 56px; }
+  .cinta-pista { display: flex; gap: 40px; width: max-content; animation: desplazar 40s linear infinite; }
+  .cinta-pista span { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 40px; white-space: nowrap; }
+  .cinta-pista span::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--menta); }
+
+  /* Secciones */
+  section { padding: 104px 0; }
+  .titular { max-width: 820px; margin-bottom: 56px; }
+  .titular .kicker { font-weight: 800; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--turquesa); margin: 0 0 16px; }
+  .titular h2 { font-size: clamp(30px, 4vw, 52px); }
+  .titular p { font-size: 19px; color: var(--texto-2); margin: 20px 0 0; max-width: 640px; }
+
+  /* Dos vistas */
+  .vistas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+  .vista { border-radius: var(--radio); padding: 40px; display: flex; flex-direction: column; gap: 16px; min-height: 360px; }
+  .vista.oscura { background: var(--tinta); color: var(--blanco); }
+  .vista.clara { background: var(--menta); color: var(--tinta); }
+  .vista h3 { font-size: clamp(26px, 3vw, 38px); }
+  .vista p { margin: 0; font-size: 17px; opacity: .88; max-width: 460px; }
+  .vista ul { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .vista li { font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1.5px solid currentColor; }
+  .vista .ruta { font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 14px; font-weight: 700; opacity: .7; }
+  @media (max-width: 860px) { .vistas { grid-template-columns: 1fr; } .vista { padding: 28px; } }
+
+  /* Vitrinas grandes con "video" */
+  .vitrina { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 56px; align-items: center; padding: 56px 0; }
+  .vitrina.invertida .vitrina-texto { order: 2; }
+  .vitrina-texto .num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; color: var(--turquesa); }
+  .vitrina-texto h3 { font-size: clamp(28px, 3.4vw, 44px); margin-top: 10px; }
+  .vitrina-texto p { font-size: 18px; color: var(--texto-2); margin: 20px 0 24px; }
+  .puntos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .puntos li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+  .puntos li svg { margin-top: 2px; color: var(--turquesa); flex-shrink: 0; }
+  @media (max-width: 900px) { .vitrina { grid-template-columns: minmax(0,1fr); gap: 28px; } .video { aspect-ratio: auto; min-height: 0; height: 440px; } .vitrina.invertida .vitrina-texto { order: 0; } }
+
+  .video { position: relative; aspect-ratio: 5 / 4; min-height: 400px; border-radius: var(--radio); overflow: hidden; isolation: isolate; }
+  .video.menta { background: var(--menta); }
+  .video.tinta { background: var(--tinta); }
+  .video.sol { background: var(--sol); }
+  .video.azul { background: var(--azul); }
+  .video-etiqueta { position: absolute; left: 18px; top: 18px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.92); color: var(--tinta); padding: 6px 12px 6px 10px; border-radius: 999px; }
+  .video-etiqueta i { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; animation: latido 1.4s ease-in-out infinite; }
+  .video-progreso { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 4px; border-radius: 4px; background: rgba(11,31,58,.14); overflow: hidden; z-index: 5; }
+  .video.tinta .video-progreso { background: rgba(255,255,255,.18); }
+  .video-progreso b { display: block; height: 100%; background: var(--tinta); transform-origin: left; animation: progreso 8s linear infinite both; }
+  .video.tinta .video-progreso b { background: var(--menta); }
+
+  @media (max-width: 640px) { section { padding: 64px 0; } .cinta { margin-top: 24px; } }
+  @media (max-width: 900px) { .video { aspect-ratio: auto; min-height: 0; height: 440px; } }
+  /* Pantallas reales de AVENIX dentro de un celular y una ventana de escritorio. */
+  .telefono { position: relative; width: 250px; aspect-ratio: 390 / 844; background: #14233F; border-radius: 40px; padding: 10px; box-shadow: 0 30px 70px rgba(20,35,63,.30); flex-shrink: 0; }
+  .pantalla-real { position: absolute; inset: 10px; border-radius: 30px; overflow: hidden; background: #ECEEF2; }
+  .cuadro { position: absolute; inset: 0; animation: ciclo 12s ease infinite both; }
+  .cuadro img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: acercar 12s ease-in-out infinite both; }
+  .cuadro:nth-child(2) { animation-delay: 4s; } .cuadro:nth-child(3) { animation-delay: 8s; }
+  .sec-2 .cuadro { animation-name: ciclo-2; animation-duration: 8s; } .sec-2 .cuadro:nth-child(2) { animation-delay: 4s; }
+  .sec-3 .cuadro { animation-duration: 9s; } .sec-3 .cuadro:nth-child(2) { animation-delay: 3s; } .sec-3 .cuadro:nth-child(3) { animation-delay: 6s; }
+  .sec-1 .cuadro { animation: none; }
+  .toque { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(43,112,171,.30); border: 3px solid rgba(255,255,255,.95); box-shadow: 0 4px 14px rgba(20,35,63,.35); z-index: 3; animation: toque 8s ease-out infinite both; }
+  .sec-3 .toque { animation-duration: 9s; }
+  .resalte { position: absolute; border: 3px solid var(--turquesa); border-radius: 14px; z-index: 3; animation: resaltar 8s ease infinite both; }
+  .gps { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; z-index: 3; }
+  .gps::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 3px solid var(--turquesa); animation: pulso-gps 1.8s ease-out infinite; }
+
+  .ventana-real { background: var(--blanco); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(20,35,63,.22); }
+  .ventana-real .ventana-barra { height: 30px; }
+  .ventana-real img { display: block; width: 100%; height: auto; }
+
+  /* Escena del hero */
+  .escena-hero .ventana-real { position: absolute; left: 0; top: 60px; width: 78%; animation: flotar 9s ease-in-out infinite; }
+  .escena-hero .telefono { position: absolute; right: 0; top: 0; animation: flotar 7s ease-in-out infinite; animation-delay: -2s; }
+  @media (max-width: 560px) { .escena-hero .ventana-real { display: none; } .escena-hero .telefono { left: 50%; right: auto; margin-left: -125px; } }
+
+  /* Vitrinas con pantallas reales */
+  .video.real { background: var(--menta-suave); display: flex; align-items: center; justify-content: center; gap: 24px; aspect-ratio: auto; min-height: 0; height: 600px; padding: 40px 24px; }
+  .video.real.oscuro-v { background: var(--marino); }
+  .video.real .ventana-real { position: absolute; left: 6%; top: 18%; width: 74%; opacity: .95; }
+  .video.real .ventana-real + .telefono { margin-left: 34%; }
+  .leyenda { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+  .leyenda span { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--blanco); color: var(--marino); opacity: .35; animation: paso-activo 9s linear infinite both; white-space: nowrap; }
+  .leyenda span:nth-child(2) { animation-delay: 3s; } .leyenda span:nth-child(3) { animation-delay: 6s; }
+  .leyenda.l-2 span { animation-name: paso-activo-2; animation-duration: 8s; } .leyenda.l-2 span:nth-child(2) { animation-delay: 4s; }
+  @media (max-width: 900px) { .video.real { height: 620px; } .video.real .ventana-real { display: none; } .video.real .ventana-real + .telefono { margin-left: 0; } }
+  @media (max-width: 400px) { .telefono { width: 220px; } }
+
+  /* Grilla de funciones con mini videos */
+  .funciones { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .funcion { background: var(--blanco); border-radius: var(--radio); padding: 14px 14px 26px; display: flex; flex-direction: column; gap: 10px; transition: transform .25s ease, box-shadow .25s ease; }
+  .funcion:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(11,31,58,.10); }
+  .funcion h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; letter-spacing: -.025em; line-height: 1.05; margin: 10px 12px 0; }
+  .funcion p { margin: 0 12px; color: var(--texto-2); font-size: 15px; }
+  .mini { position: relative; height: 210px; border-radius: 20px; overflow: hidden; background: var(--fondo); display: flex; align-items: center; justify-content: center; }
+  .mini.m-menta { background: var(--menta-suave); }
+  .mini.m-tinta { background: var(--tinta); }
+  .mini.m-sol { background: #FFF1D2; }
+  @media (max-width: 960px) { .funciones { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 640px) { .funciones { grid-template-columns: 1fr; } }
+
+  /* mini: pantallas reales recortadas */
+  .mini.real { align-items: flex-start; background: var(--fondo-suave); }
+  .mini.real.m-menta { background: var(--menta-suave); }
+  .mini.real.m-tinta { background: var(--marino); }
+  .mini.real img { width: 76%; margin-top: 20px; border-radius: 18px 18px 0 0; box-shadow: 0 10px 30px rgba(20,35,63,.16); animation: paneo 14s ease-in-out infinite alternate both; }
+  .mini.real img.fijo { animation: none; }
+  .mini.real img.al-final { animation-name: paneo-final; }
+  .mini.real.panel { align-items: center; }
+  .mini.real.panel img { width: 90%; margin: 0; border-radius: 10px; }
+
+  /* Pasos */
+  .pasos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; counter-reset: paso; }
+  .paso { background: var(--blanco); border-radius: var(--radio); padding: 32px; position: relative; overflow: hidden; }
+  .paso::before { counter-increment: paso; content: counter(paso); display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--menta); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; margin-bottom: 24px; }
+  .paso h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; letter-spacing: -.02em; margin: 0 0 10px; line-height: 1.1; }
+  .paso p { margin: 0; color: var(--texto-2); }
+  @media (max-width: 860px) { .pasos { grid-template-columns: 1fr; } }
+
+  /* Para RRHH / para el equipo */
+  .oscuro { background: var(--tinta); color: var(--blanco); }
+  .oscuro .titular p { color: #C7D3E3; }
+  .oscuro .titular .kicker { color: var(--menta); }
+  .listas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+  .lista { border-radius: var(--radio); padding: 36px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .lista h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; letter-spacing: -.025em; margin: 0 0 20px; }
+  .lista ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .lista li { display: flex; gap: 12px; color: #E3ECF7; }
+  .lista li svg { color: var(--menta); flex-shrink: 0; margin-top: 3px; }
+  @media (max-width: 860px) { .listas { grid-template-columns: 1fr; } .lista { padding: 26px; } }
+
+  /* Cifras */
+  .cifras { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .cifra { border-radius: var(--radio); padding: 36px; background: var(--blanco); }
+  .cifra:first-child { background: var(--menta); }
+  .cifra strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(48px, 5.6vw, 76px); letter-spacing: -.03em; line-height: 1; }
+  .cifra span { display: block; margin-top: 14px; font-size: 17px; font-weight: 600; }
+  @media (max-width: 860px) { .cifras { grid-template-columns: 1fr; } }
+
+  /* Preguntas */
+  .preguntas { max-width: 860px; }
+  details { border-bottom: 1.5px solid var(--borde); padding: 6px 0; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.015em; min-height: 64px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--blanco); display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .25s ease; }
+  details[open] summary::after { transform: rotate(45deg); background: var(--menta); }
+  details p { margin: 0 0 20px; color: var(--texto-2); font-size: 17px; max-width: 720px; }
+
+  /* Cierre */
+  .cierre { padding: 0 0 104px; }
+  .cierre-caja { background: var(--menta); border-radius: 40px; padding: 72px 56px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+  .cierre-caja h2 { font-size: clamp(32px, 4.6vw, 60px); max-width: 820px; position: relative; }
+  .cierre-caja .ctas { display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
+  .cierre-caja svg.orbitas { position: absolute; right: -80px; top: -80px; width: 460px; height: 460px; opacity: .55; animation: girar 40s linear infinite; }
+  @media (max-width: 640px) { .cierre-caja { padding: 44px 26px; border-radius: 28px; } }
+
+  footer { padding: 40px 0 56px; color: var(--texto-2); font-size: 14px; }
+  footer .contenedor { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .pausa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--blanco); font: inherit; font-weight: 600; color: var(--tinta); cursor: pointer; }
+
+  /* Aparición al hacer scroll (solo navegadores que lo soportan) */
+  @supports (animation-timeline: view()) {
+    .revelar { animation: revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+
+  /* ---------- Fotogramas ---------- */
+  @keyframes latido { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .5; } }
+  @keyframes flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes desplazar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes revelar { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes ciclo { 0% { opacity: 0; transform: translateY(16px); } 3%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateY(-10px); } }
+  @keyframes presionar { 0%, 30% { transform: scale(1); background: var(--marino); } 36% { transform: scale(.92); } 44%, 100% { transform: scale(1); background: #146C43; } }
+  @keyframes onda { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+  @keyframes crecer-y { 0% { transform: scaleY(0); } 18%, 100% { transform: scaleY(1); } }
+  @keyframes dibujar { 0% { stroke-dashoffset: 600; } 30%, 100% { stroke-dashoffset: 0; } }
+  @keyframes dibujar-6 { 0% { stroke-dashoffset: 500; } 40%, 100% { stroke-dashoffset: 0; } }
+  @keyframes dibujar-firma { 0%, 20% { stroke-dashoffset: 300; } 70%, 100% { stroke-dashoffset: 0; } }
+  @keyframes progreso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes geocerca { 0%, 8% { transform: scale(.2); opacity: 0; } 30%, 100% { transform: scale(1); opacity: 1; } }
+  @keyframes pulso { 0% { transform: scale(.4); opacity: .7; } 100% { transform: scale(1.5); opacity: 0; } }
+  @keyframes caer-pin { 0% { transform: translateY(-260px); opacity: 0; } 4% { opacity: 1; } 16%, 100% { transform: translateY(0); opacity: 1; } }
+  @keyframes subir-centro { 0%, 32% { transform: translate(-50%, 40px); opacity: 0; } 44%, 100% { transform: translate(-50%, 0); opacity: 1; } }
+  @keyframes check { 0%, 44% { stroke-dashoffset: 30; } 54%, 100% { stroke-dashoffset: 0; } }
+  @keyframes escribir { 0% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
+  @keyframes firmar { 0%, 24% { stroke-dashoffset: 400; } 56%, 100% { stroke-dashoffset: 0; } }
+  @keyframes timbrar { 0%, 60% { transform: scale(1.8) rotate(-18deg); opacity: 0; } 66% { transform: scale(.94) rotate(-8deg); opacity: 1; } 70%, 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+  @keyframes entrar-fila { 0% { opacity: 0; transform: translateX(-20px); } 10%, 100% { opacity: 1; transform: none; } }
+  @keyframes llenar { 0%, 30% { transform: scaleX(0); } 55%, 100% { transform: scaleX(1); } }
+  @keyframes llenar-6 { 0% { transform: scaleX(0); } 30%, 100% { transform: scaleX(1); } }
+  @keyframes aparecer-pop { 0%, 55% { transform: scale(.4); opacity: 0; } 63% { transform: scale(1.12); opacity: 1; } 68%, 100% { transform: scale(1); opacity: 1; } }
+  @keyframes anillo { 0%, 18% { stroke-dashoffset: 302; } 60%, 100% { stroke-dashoffset: 24; } }
+  @keyframes marcar-dia { 0%, 10% { background: var(--blanco); transform: scale(1); } 16% { transform: scale(1.18); } 22%, 100% { background: var(--turquesa); transform: scale(1); } }
+  @keyframes ocupar { 0%, 10% { background: transparent; border-color: rgba(255,255,255,.3); } 18%, 100% { background: var(--menta); border-color: var(--menta); } }
+  @keyframes burbuja { 0%, 4% { opacity: 0; transform: translateY(14px) scale(.9); } 12%, 100% { opacity: 1; transform: none; } }
+  @keyframes escribiendo { 0%, 18% { opacity: 0; } 22%, 44% { opacity: 1; } 48%, 100% { opacity: 0; height: 0; padding: 0; } }
+  @keyframes burbuja-tarde { 0%, 46% { opacity: 0; transform: translateY(14px) scale(.9); } 54%, 100% { opacity: 1; transform: none; } }
+  @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes abanico { 0%, 10% { transform: rotate(0); } 34%, 100% { transform: rotate(var(--g)) translateY(-4px); } }
+  @keyframes tono { 0% { background: var(--azul); } 25% { background: var(--turquesa); } 50% { background: #8B5CF6; } 75%, 100% { background: #E8590C; } }
+  @keyframes confeti { 0% { transform: translateY(-20px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(220px) rotate(540deg); opacity: 0; } }
+
+  @keyframes ciclo-2 { 0% { opacity: 0; } 3%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes acercar { 0% { transform: scale(1); } 100% { transform: scale(1.03); } }
+  @keyframes toque { 0% { opacity: 0; transform: scale(.5); } 3% { opacity: 1; transform: scale(1); } 9% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes resaltar { 0%, 62% { opacity: 0; transform: scale(1.08); } 70%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes pulso-gps { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes paso-activo { 0% { opacity: .35; } 2%, 31% { opacity: 1; background: #1F3E6D; color: #FFFFFF; } 34%, 100% { opacity: .35; } }
+  @keyframes paso-activo-2 { 0% { opacity: .35; } 2%, 47% { opacity: 1; background: #1F3E6D; color: #FFFFFF; } 50%, 100% { opacity: .35; } }
+  @keyframes paneo { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(-36%); } }
+  @keyframes paneo-final { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(-58%); } }
+
+  /* Animaciones detenidas: por preferencia del sistema o con el botón de pausa se muestra el cuadro final. */
+  .quieto *, .quieto *::before, .quieto *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-fill-mode: forwards !important; }
+  .quieto .cuadro { animation: none !important; opacity: 0; }
+  .quieto .cuadro:first-child { opacity: 1; }
+  .quieto .escribiendo, .quieto .confeti, .quieto .toque { display: none; }
+  .quieto .revelar { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-fill-mode: forwards !important; }
+    .cuadro { animation: none !important; opacity: 0; }
+    .cuadro:first-child { opacity: 1; }
+    .escribiendo, .confeti, .toque { display: none; }
+    .revelar { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a href="#contenido" class="saltar">Saltar al contenido</a>
+<div id="pagina">
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="AVENIX, inicio"><img src="logo-avenix.svg" alt="" width="72" height="54"></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#vistas">Panel y app</a>
+      <a href="#como">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="acciones-cab">
+      <a class="boton boton-borde" id="enlace-panel" href="#">Ingresar</a>
+      <a class="boton boton-tinta" href="descargar.html">Descargar app</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+    <div class="contenedor">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>Gestión de personas, sin papeles</span>
+        <h1 class="display" id="titulo-hero">Todo RRHH, <em>en el bolsillo</em> de tu equipo.</h1>
+        <p class="bajada">Marcaje con GPS, firma de documentos, liquidaciones, vacaciones, capacitaciones y desempeño. Un panel para RRHH y una app para cada persona, conectados en tiempo real.</p>
+        <div class="ctas">
+          <a class="boton boton-menta" href="descargar.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Descargar gratis
+          </a>
+          <a class="boton boton-borde" href="#funciones">Ver todas las funciones</a>
+        </div>
+        <div class="sellos">
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Android, iPhone y navegador</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin costo de licencias</span>
+        </div>
+      </div>
+
+      <div class="escena-hero" aria-hidden="true">
+        <div class="ventana-real">
+          <div class="ventana-barra"><i></i><i></i><i></i><span>avenix · panel de RRHH</span></div>
+          <img src="pantallas/panel-dashboard.jpg" alt="" width="800" height="500">
+        </div>
+
+        <div class="telefono">
+          <div class="pantalla-real">
+            <div class="cuadro"><img src="pantallas/movil-inicio.jpg" alt=""></div>
+            <div class="cuadro"><img src="pantallas/movil-marcaje.jpg" alt=""></div>
+            <div class="cuadro"><img src="pantallas/movil-liquidacion.jpg" alt=""></div>
+          </div>
+        </div>
+
+        <div class="chip c1"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Dentro del radio<small>Casa matriz · Espoz 3150</small></span></div>
+        <div class="chip c2"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Solicitud enviada<small>Vacaciones · 1 día hábil</small></span></div>
+        <div class="chip c3"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Liquidación de octubre<small>Lista para firmar</small></span></div>
+      </div>
+    </div>
+
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista">
+        <span>Marcaje con GPS</span><span>Firma electrónica</span><span>Liquidaciones</span><span>Vacaciones y permisos</span><span>Encuestas</span><span>Capacitaciones</span><span>Evaluaciones</span><span>Desempeño</span><span>Mensajes</span><span>Cumpleaños</span>
+        <span>Marcaje con GPS</span><span>Firma electrónica</span><span>Liquidaciones</span><span>Vacaciones y permisos</span><span>Encuestas</span><span>Capacitaciones</span><span>Evaluaciones</span><span>Desempeño</span><span>Mensajes</span><span>Cumpleaños</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINAS -->
+  <section id="funciones" aria-labelledby="titulo-funciones" style="padding-bottom:40px">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Funciones</p>
+        <h2 class="display" id="titulo-funciones">Lo que antes era papel, correo y planilla, ahora es un toque.</h2>
+        <p>Estas son las pantallas reales de AVENIX. Lo que RRHH envía desde el panel llega al instante al celular de cada persona.</p>
+      </div>
+
+      <article class="vitrina">
+        <div class="vitrina-texto revelar">
+          <span class="num">01 · Marcaje</span>
+          <h3 class="display">Marca tu entrada donde realmente estás.</h3>
+          <p>Desde el inicio, un toque en «Marcar asistencia». La app valida la ubicación contra la sede, Espoz 3150, Vitacura, y muestra si estás dentro del radio antes de marcar.</p>
+          <ul class="puntos">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Geocerca de la sede y precisión del GPS</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tu jornada y colación del día a la vista</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Registros de hoy y comprobante de cada marca</li>
+          </ul>
+        </div>
+        <div class="video real sec-2" role="img" aria-label="Pantallas reales de la app: desde el inicio se toca Marcar asistencia, se abre Marcaje con la sede Espoz 3150 dentro del radio y se toca Marcar entrada.">
+          <span class="video-etiqueta"><i></i>App del colaborador</span>
+          <div class="telefono">
+            <div class="pantalla-real">
+              <div class="cuadro"><img src="pantallas/movil-inicio.jpg" alt=""></div>
+              <div class="cuadro"><img src="pantallas/movil-marcaje.jpg" alt=""><span class="gps" style="left:20.5%;top:38.2%"></span></div>
+              <span class="toque" style="left:39%;top:60%;animation-delay:2.4s"></span>
+              <span class="toque" style="left:50%;top:52%;animation-delay:6.6s"></span>
+            </div>
+          </div>
+          <div class="leyenda l-2"><span>Inicio</span><span>Marcar entrada</span></div>
+          <span class="video-progreso"><b></b></span>
+        </div>
+      </article>
+
+      <article class="vitrina invertida">
+        <div class="vitrina-texto revelar">
+          <span class="num">02 · Documentos y firma</span>
+          <h3 class="display">Contratos y anexos firmados desde el celular.</h3>
+          <p>El documento llega con su plazo. La persona lo abre, lo revisa completo en la app y recién entonces puede declarar que lo leyó y firmarlo. RRHH ve quién firmó y quién no.</p>
+          <ul class="puntos">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plantillas: contrato, anexos, pactos, protocolos y certificados</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Firma electrónica simple con copia firmada numerada</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Filtros de firmados y pendientes; elimina un envío equivocado</li>
+          </ul>
+        </div>
+        <div class="video real oscuro-v sec-3" role="img" aria-label="Pantallas reales de la app: la lista de documentos por firmar, el documento abierto para revisarlo y la declaración marcada con el botón Firmar documento activo.">
+          <span class="video-etiqueta"><i></i>App del colaborador</span>
+          <div class="telefono">
+            <div class="pantalla-real">
+              <div class="cuadro"><img src="pantallas/movil-documentos.jpg" alt=""></div>
+              <div class="cuadro"><img src="pantallas/movil-visor.jpg" alt=""></div>
+              <div class="cuadro"><img src="pantallas/movil-documentos-listo.jpg" alt=""></div>
+              <span class="toque" style="left:22%;top:36.8%;animation-delay:2.1s"></span>
+              <span class="toque" style="left:8.5%;top:3.8%;animation-delay:5.2s"></span>
+              <span class="toque" style="left:50%;top:50.2%;animation-delay:8.1s"></span>
+            </div>
+          </div>
+          <div class="leyenda"><span>Recibe</span><span>Revisa</span><span>Firma</span></div>
+          <span class="video-progreso"><b style="animation-duration:9s"></b></span>
+        </div>
+      </article>
+
+      <article class="vitrina">
+        <div class="vitrina-texto revelar">
+          <span class="num">03 · Liquidaciones</span>
+          <h3 class="display">La liquidación del mes, con cada peso explicado.</h3>
+          <p>RRHH genera y envía las liquidaciones. Cada persona entra a «Mis liquidaciones», ve haberes, descuentos y líquido a pagar, y firma que la recibió.</p>
+          <ul class="puntos">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AFP, salud, seguro de cesantía e impuesto único</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Novedades del mes: horas extra, bonos y ausencias</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Por firmar y firmadas, mes a mes, también en PDF</li>
+          </ul>
+        </div>
+        <div class="video real sec-2" role="img" aria-label="Pantallas reales de la app: el menú con Mis liquidaciones y la liquidación de octubre con haberes, descuentos y líquido a pagar destacado.">
+          <span class="video-etiqueta"><i></i>App del colaborador</span>
+          <div class="telefono">
+            <div class="pantalla-real">
+              <div class="cuadro"><img src="pantallas/movil-menu.jpg" alt=""></div>
+              <div class="cuadro"><img src="pantallas/movil-liquidacion.jpg" alt=""></div>
+              <span class="toque" style="left:31%;top:40.8%;animation-delay:2.6s"></span>
+              <span class="resalte" style="left:7%;top:71.6%;width:86%;height:7.8%"></span>
+            </div>
+          </div>
+          <div class="leyenda l-2"><span>Menú</span><span>Mi liquidación</span></div>
+          <span class="video-progreso"><b></b></span>
+        </div>
+      </article>
+
+      <article class="vitrina invertida">
+        <div class="vitrina-texto revelar">
+          <span class="num">04 · Evaluaciones y desempeño</span>
+          <h3 class="display">Desempeño con datos, no con intuición.</h3>
+          <p>Cada persona hace su autoevaluación desde el celular. RRHH la combina con notas de capacitaciones, ventas, asistencia y puntualidad, y publica el resultado.</p>
+          <ul class="puntos">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Competencias en escala de 1 a 5, con comentarios</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Indicadores con peso: ventas, notas, asistencia y puntualidad</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Notas por curso y resultado publicado en la app</li>
+          </ul>
+        </div>
+        <div class="video real oscuro-v sec-1" role="img" aria-label="Pantallas reales: el panel de RRHH de fondo y en el celular la autoevaluación de desempeño con la escala de 1 a 5.">
+          <span class="video-etiqueta"><i></i>Panel y app</span>
+          <div class="ventana-real">
+            <div class="ventana-barra"><i></i><i></i><i></i><span>avenix · panel de RRHH</span></div>
+            <img src="pantallas/panel-dashboard.jpg" alt="" width="800" height="500">
+          </div>
+          <div class="telefono">
+            <div class="pantalla-real">
+              <div class="cuadro"><img src="pantallas/movil-autoevaluacion.jpg" alt=""></div>
+              <span class="toque" style="left:66.7%;top:52.4%;animation-delay:1.8s"></span>
+              <span class="toque" style="left:83.6%;top:81.2%;animation-delay:4.6s"></span>
+            </div>
+          </div>
+          <span class="video-progreso"><b></b></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<!-- GRILLA DE FUNCIONES -->
+  <section aria-labelledby="titulo-todo" style="padding-top:40px">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Y además</p>
+        <h2 class="display" id="titulo-todo">Todo lo demás que tu equipo necesita.</h2>
+      </div>
+      <div class="funciones">
+        <article class="funcion revelar">
+          <div class="mini real" aria-hidden="true"><img src="pantallas/movil-solicitudes.jpg" alt=""></div>
+          <h3>Vacaciones y permisos</h3>
+          <p>Vacaciones, día administrativo o permisos. La app calcula los días hábiles sin fines de semana ni feriados y te dice cuántos te quedan.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real m-menta" aria-hidden="true"><img class="fijo" src="pantallas/movil-encuestas.jpg" alt=""></div>
+          <h3>Encuestas</h3>
+          <p>Clima laboral y lo que necesites medir, incluso anónimas. Llegan al celular y RRHH ve los resultados al instante.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real" aria-hidden="true"><img src="pantallas/movil-capacitaciones.jpg" alt=""></div>
+          <h3>Capacitaciones con cupos</h3>
+          <p>Cursos obligatorios o para postular. Cada persona ve sus cursos, sus postulaciones y si quedó aceptada según los cupos.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real m-menta" aria-hidden="true"><img class="fijo" src="pantallas/movil-mensajes.jpg" alt=""></div>
+          <h3>Mensajes a RRHH</h3>
+          <p>Preguntas sobre remuneraciones, vacaciones o documentos, respondidas en la misma app desde la bandeja del panel.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real" aria-hidden="true"><img src="pantallas/movil-visor.jpg" alt=""></div>
+          <h3>Plantillas de documentos</h3>
+          <p>Contrato, anexos, pacto de horas extra, Ley Karin y certificados, con el logo de la empresa y vista previa.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real m-menta" aria-hidden="true"><img class="al-final" src="pantallas/movil-inicio.jpg" alt=""></div>
+          <h3>Cumpleaños, foto y color</h3>
+          <p>El inicio muestra tu saldo, lo pendiente y los cumpleaños del mes. Cada persona elige su foto y el color de su app.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real" aria-hidden="true"><img class="fijo" src="pantallas/movil-menu.jpg" alt=""></div>
+          <h3>Todo a un toque</h3>
+          <p>Un menú con contadores de lo pendiente: documentos, liquidaciones, encuestas, cursos y desempeño.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real m-menta" aria-hidden="true"><img class="fijo" src="pantallas/movil-marcaje.jpg" alt=""></div>
+          <h3>Jornadas y asistencia</h3>
+          <p>Cada persona ve su jornada, su colación y sus registros del día. RRHH revisa atrasos y marcas fuera de la sede.</p>
+        </article>
+        <article class="funcion revelar">
+          <div class="mini real panel m-tinta" aria-hidden="true"><img class="fijo" src="pantallas/panel-dashboard.jpg" alt=""></div>
+          <h3>Panel con indicadores</h3>
+          <p>Dotación, ausencias, firmas pendientes, costo empresa y alertas de cumplimiento en un solo tablero.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- DOS VISTAS -->
+  <section id="vistas" aria-labelledby="titulo-vistas" style="padding-top:24px">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Una plataforma, dos vistas</p>
+        <h2 class="display" id="titulo-vistas">RRHH trabaja en el escritorio. El equipo, en su celular.</h2>
+      </div>
+      <div class="vistas">
+        <div class="vista oscura revelar">
+          <span class="ruta">Panel de escritorio</span>
+          <h3 class="display">Para RRHH y administración</h3>
+          <p>Gestiona personas, envía documentos y liquidaciones, aprueba vacaciones, crea cursos y evalúa el desempeño.</p>
+          <ul><li>Empleados</li><li>Marcaje</li><li>Documentos</li><li>Remuneraciones</li><li>Evaluaciones</li><li>Desempeño</li><li>Mensajes</li></ul>
+        </div>
+        <div class="vista clara revelar">
+          <span class="ruta">App para el equipo</span>
+          <h3 class="display">Para cada colaborador</h3>
+          <p>Marca, firma, revisa su sueldo, pide días libres, responde encuestas, postula a cursos y conversa con RRHH.</p>
+          <ul><li>Marcar</li><li>Firmar</li><li>Mis liquidaciones</li><li>Vacaciones</li><li>Cursos</li><li>Mi desempeño</li><li>Mensajes</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="oscuro" aria-labelledby="titulo-quien">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Hecho para Chile</p>
+        <h2 class="display" id="titulo-quien">Menos trámites para todos.</h2>
+        <p>Pensado con la legislación laboral chilena en mente: RUT, AFP, salud, feriados y firma electrónica simple.</p>
+      </div>
+      <div class="listas">
+        <div class="lista revelar">
+          <h3>Si eres de RRHH</h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Envía un documento a todo el equipo y filtra quién firmó y quién no.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Genera y envía las liquidaciones del mes en minutos.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>¿Te equivocaste? Elimina un envío dejando el motivo registrado.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Evalúa con indicadores objetivos y publica el resultado.</li>
+          </ul>
+        </div>
+        <div class="lista revelar">
+          <h3>Si eres del equipo</h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Marca tu entrada y salida en un toque.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lee y firma tus documentos sin imprimir nada.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revisa tu liquidación y tu saldo de vacaciones cuando quieras.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Postula a cursos y ve cómo te fue en tu evaluación.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO EMPEZAR -->
+  <section id="como" aria-labelledby="titulo-como">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Cómo empezar</p>
+        <h2 class="display" id="titulo-como">En marcha en tres pasos.</h2>
+      </div>
+      <div class="pasos">
+        <div class="paso revelar"><h3>RRHH carga al equipo</h3><p>Ingresa a cada persona con su RUT, cargo y jornada desde el panel.</p></div>
+        <div class="paso revelar"><h3>Cada persona instala la app</h3><p>En Android, iPhone o el navegador. Entra con su RUT y su clave inicial.</p></div>
+        <div class="paso revelar"><h3>Todo queda registrado</h3><p>Marcas, firmas, liquidaciones y evaluaciones guardadas y ordenadas por persona.</p></div>
+      </div>
+      <div class="cifras" style="margin-top:20px">
+        <div class="cifra revelar"><strong>$0</strong><span>Sin costo de licencias para el equipo</span></div>
+        <div class="cifra revelar"><strong>3</strong><span>Formas de usarla: Android, iPhone y navegador</span></div>
+        <div class="cifra revelar"><strong>1</strong><span>Lugar para todo lo de RRHH</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas" aria-labelledby="titulo-preguntas" style="padding-top:24px">
+    <div class="contenedor">
+      <div class="titular revelar">
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2 class="display" id="titulo-preguntas">Lo que suelen preguntarnos.</h2>
+      </div>
+      <div class="preguntas">
+        <details><summary>¿Cómo ingresa cada persona la primera vez?</summary><p>Con su RUT y la clave inicial que le entrega RRHH. La app le recomienda cambiarla por una propia desde Configuración.</p></details>
+        <details><summary>¿La app sabe dónde estoy todo el tiempo?</summary><p>No. AVENIX usa la ubicación solo en el momento de marcar entrada o salida, para validar que estás en la sede.</p></details>
+        <details><summary>¿La firma de documentos tiene validez?</summary><p>Los documentos se firman con firma electrónica simple: queda registrada la persona, la fecha y la huella del documento, y se genera una copia firmada.</p></details>
+        <details><summary>¿Necesito Google Play o App Store?</summary><p>No. En Android se instala el archivo APK desde nuestra página de descarga y en iPhone se agrega a la pantalla de inicio desde Safari.</p></details>
+        <details><summary>¿Tiene costo?</summary><p>No. La app es gratuita para todo el equipo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <div class="cierre">
+    <div class="contenedor">
+      <div class="cierre-caja revelar">
+        <svg class="orbitas" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#1F3E6D" stroke-width="1.5" stroke-dasharray="4 8"/><circle cx="100" cy="100" r="66" fill="none" stroke="#1F3E6D" stroke-width="1.5"/><circle cx="100" cy="4" r="7" fill="#1F3E6D"/><circle cx="166" cy="100" r="5" fill="#1F3E6D"/></svg>
+        <h2 class="display">Lleva RRHH al celular de tu equipo hoy.</h2>
+        <div class="ctas">
+          <a class="boton boton-tinta" href="descargar.html">Descargar la app</a>
+          <a class="boton boton-borde" id="enlace-panel-2" href="#">Ir al panel de RRHH</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <img src="logo-avenix.svg" alt="AVENIX" width="56" height="42">
+    <nav aria-label="Pie de página">
+      <a href="#funciones">Funciones</a>
+      <a href="descargar.html">Descargar</a>
+      <a id="enlace-soporte" href="#">Ayuda</a>
+    </nav>
+    <button type="button" class="pausa" id="pausa" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+      <span>Pausar animaciones</span>
+    </button>
+  </div>
+</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+  (function () {
+    var cfg = window.AVENIX || {};
+    ['enlace-panel', 'enlace-panel-2'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (cfg.panelUrl) a.href = cfg.panelUrl; else a.hidden = true;
+    });
+    var soporte = document.getElementById('enlace-soporte');
+    if (cfg.soporte) soporte.href = 'mailto:' + cfg.soporte; else soporte.hidden = true;
+
+    // Pausa global de las animaciones (se recuerda en este navegador).
+    var pagina = document.getElementById('pagina');
+    var boton = document.getElementById('pausa');
+    function aplicar(quieto) {
+      pagina.classList.toggle('quieto', quieto);
+      boton.setAttribute('aria-pressed', String(quieto));
+      boton.querySelector('span').textContent = quieto ? 'Reanudar animaciones' : 'Pausar animaciones';
+    }
+    var guardado = false;
+    try { guardado = localStorage.getItem('avenix-quieto') === '1'; } catch (e) {}
+    aplicar(guardado);
+    boton.addEventListener('click', function () {
+      var quieto = !pagina.classList.contains('quieto');
+      aplicar(quieto);
+      try { localStorage.setItem('avenix-quieto', quieto ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

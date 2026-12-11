@@ -1,0 +1,107 @@
+/* Encuestas y capacitaciones en el celular. Todo con el color de la persona (--tema). */
+
+.m-enc-descripcion {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-3);
+  white-space: pre-wrap;
+}
+.m-enc-anonima {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tema);
+  background: var(--info-fondo);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.m-enc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.m-enc-pregunta {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.m-enc-pregunta legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.m-enc-escala {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.m-enc-escala label {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: var(--tema);
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.m-enc-escala label.activo {
+  background: var(--tema);
+  border-color: var(--tema);
+  color: #fff;
+}
+.m-enc-escala label:has(input:focus-visible) {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+.m-enc-escala-pie {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.m-enc-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.m-enc-opciones .m-tipo {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 8px 14px;
+}
+.m-enc-texto {
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+  resize: vertical;
+}
+.m-enc-texto:focus-visible {
+  outline: var(--foco);
+  outline-offset: 1px;
+  border-color: var(--tema);
+}
+.m-enc-estado {
+  align-self: flex-start;
+}
+.m-enc-confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--fondo-suave);
+  border-radius: 14px;
+  padding: 12px;
+}

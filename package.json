@@ -1,0 +1,23 @@
+{
+  "name": "avenix",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AVENIX — gestión de RRHH para Chile: API y aplicación web (panel del empleador y vista de celular del empleado)",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "db:migrate": "npm run migrate -w @avenix/api",
+    "db:seed": "npm run seed -w @avenix/api",
+    "db:reset": "npm run reset -w @avenix/api",
+    "dev:api": "npm run dev -w @avenix/api",
+    "dev:web": "npm run dev -w @avenix/web",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present && node scripts/armar-sitio.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

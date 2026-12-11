@@ -1,0 +1,180 @@
+/* Evaluaciones: notas por curso y desempeño individual */
+.eva-pestanas {
+  margin-bottom: 16px;
+}
+.eva-cursos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eva-curso {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--blanco);
+  text-align: left;
+  font: inherit;
+  color: var(--texto);
+  cursor: pointer;
+}
+.eva-curso:hover {
+  background: var(--fondo-suave);
+}
+.eva-curso.activo {
+  border-color: var(--marino);
+  box-shadow: inset 0 0 0 1px var(--marino);
+}
+/* Tabla de notas compacta: cabe en la columna sin desplazamiento lateral. */
+.tabla.eva-tabla {
+  min-width: 480px;
+}
+.eva-tabla td {
+  vertical-align: middle;
+}
+.eva-tabla td .secundario {
+  display: block;
+}
+.eva-nota {
+  width: 64px;
+  min-height: 36px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  text-align: center;
+  font: inherit;
+}
+.eva-nota[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+.eva-nota:disabled {
+  background: var(--fondo-suave);
+}
+.eva-individual {
+  align-items: start;
+}
+/* La tabla de notas y el formulario de desempeño necesitan más ancho que la columna lateral habitual. */
+@media (min-width: 1100px) {
+  .grilla-detalle.eva-grilla-notas {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  }
+  .grilla-detalle.eva-individual {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+.eva-datos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.eva-datos li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--fondo-suave);
+}
+.eva-datos span {
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.eva-datos strong {
+  font-size: 20px;
+  color: var(--marino);
+}
+.eva-datos small {
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.eva-indicadores {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eva-ind {
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.eva-ind.activo {
+  border-color: var(--marino);
+}
+.eva-ind-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-top: 8px;
+}
+.eva-auto {
+  margin: 0;
+  align-self: center;
+}
+.eva-puntaje {
+  margin: 0;
+  font-weight: 800;
+  color: var(--marino);
+  align-self: center;
+}
+.eva-comp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.eva-comp-nombre {
+  flex: 1 1 180px;
+  min-height: 40px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 0 10px;
+  font: inherit;
+}
+.eva-escala {
+  display: flex;
+  gap: 4px;
+}
+.eva-escala button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.eva-escala button.activo {
+  background: var(--marino);
+  border-color: var(--marino);
+  color: #fff;
+}
+.eva-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+.eva-resultado > .secundario:first-child {
+  flex-basis: 100%;
+}
+.eva-final {
+  font-size: 28px;
+  color: var(--marino);
+}
